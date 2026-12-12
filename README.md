@@ -275,6 +275,25 @@ The `formal/` directory is included in the source distribution but
 excluded from the installed wheel, so `pip install safeatomic` stays
 code-only.
 
+## Coming from `atomicwrites`?
+
+[`atomicwrites`](https://github.com/untitaker/python-atomicwrites) is a
+fine library that has been **unmaintained since 2022**. Its author's
+parting suggestion is that `os.replace` "probably does well enough of a
+job" — but `os.replace` does not fsync the file or its parent directory,
+does not control file modes, and promises nothing about crash
+durability. That gap is exactly why `safeatomic` exists.
+
+| `atomicwrites` | `safeatomic` |
+|---|---|
+| `with atomic_write(path, overwrite=True) as f: f.write(data)` | `write_atomic(path, data)` |
+| fsync: yes, but undocumented as a contract | file + parent-directory fsync, **always on, no opt-out** |
+| file modes: may silently change on replace | `write_atomic_with_mode(path, data, 0o600)` and `write_atomic_preserving(path, data)` |
+| crash durability: implied | guarantee #2 in the [matrix](https://github.com/deepcausa/safeatomic/blob/main/docs/guarantees.md), runtime-inspectable via `doctor()` |
+| integrity: none | optional checksum sidecar; `ChecksumMismatchError` on silent drift |
+| writer exclusion: none | cooperative lock, default on |
+| status | unmaintained since 2022 → **maintained, Python 3.12+, TLA+-modelled, CI on every push** |
+
 ## Related projects
 
 `safeatomic` is part of a small family of local persistence primitives:
