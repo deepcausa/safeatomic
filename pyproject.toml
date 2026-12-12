@@ -64,7 +64,11 @@ ruamel = [
     "ruamel.yaml >= 0.18",
 ]
 dev = [
-    "mypy >= 1.13",
+    # Pinned, not floated: a floated type-checker lets stale CI runs
+    # rot against different mypy releases (same class as the ruff pin
+    # below). Bumps now arrive as explicit, CI-tested PRs.
+    # Verified clean against this tree: mypy 2.4.1, 2026-12-12.
+    "mypy == 2.4.1",
     # Pinned, not floated: a floated linter lets stale CI runs rot
     # against different ruff releases (a dependabot PR sat failed for
     # months on exactly this — RUF100 that current ruff no longer
