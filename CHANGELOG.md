@@ -18,7 +18,23 @@ Sections used:
 - `Guarantees` — *safeatomic-specific*; documents any change to the
   documented guarantee matrix, even if no other change accompanies it
 
-## [Unreleased]
+## [2.0.4] - 2026-12-12
+
+### Changed
+
+- Pinned the development linter: `ruff == 0.15.13` in the `[dev]`
+  extra (was `>= 0.8`). A floated linter lets stale CI runs rot
+  against different ruff releases — a dependabot PR sat failed for
+  months on an RUF100 that current ruff no longer emits. Linter
+  bumps now arrive as explicit, CI-tested PRs. No runtime
+  dependency changed.
+
+### Fixed
+
+- README links to `docs/`, `CHANGELOG.md`, and `LICENSE` are now
+  absolute URLs. As relative links they resolved to 404 in the PyPI
+  project-page rendering of the long description (GitHub rendered
+  them fine; PyPI does not).
 
 ### Added
 
@@ -355,7 +371,8 @@ when v2.0 ships):
 - XML and Pickle helpers removed; deferred to v2.1 with security review.
 - Minimum Python version raised to 3.12.
 
-[Unreleased]: https://github.com/deepcausa/safeatomic/compare/v2.0.3...HEAD
+[Unreleased]: https://github.com/deepcausa/safeatomic/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/deepcausa/safeatomic/releases/tag/v2.0.4
 [2.0.3]: https://github.com/deepcausa/safeatomic/releases/tag/v2.0.3
 [2.0.2]: https://github.com/deepcausa/safeatomic/releases/tag/v2.0.2
 [2.0.1]: https://github.com/deepcausa/safeatomic/compare/v2.0.0...v2.0.2

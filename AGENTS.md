@@ -92,7 +92,7 @@ These trip up newcomers regardless of how good the docstrings are:
 ```
 src/safeatomic/             # source — 15 files, all underscore-prefixed
                             # except __init__.py exporting the 43 names
-tests/                      # 462 tests, organised by surface area
+tests/                      # 384 tests, organised by surface area
 docs/                       # user-facing documentation (10 .md files)
 examples/                   # 8 runnable scripts + README, in sdist not wheel
 formal/                     # 3 TLA+ models + .cfg + reports, in sdist not wheel
@@ -116,7 +116,11 @@ It is referenced from public docs as `safeatomic-project/...` but is
 
 - Python: `>=3.12` declared in `pyproject.toml`; CI matrix runs 3.12
   and 3.13.
-- Ruff, mypy, pytest: versions floated in `[dev,test]` extras.
+- Ruff is **pinned** (`== 0.15.13`) in the `[dev]` extra: floated
+  linter versions let stale CI runs rot against different linter
+  releases (a dependabot PR sat failed for months on exactly this).
+  Ruff bumps now arrive as explicit, CI-tested PRs. mypy and pytest
+  stay floated (`>= 1.13` / `>= 8.0`).
 - TLA+: `tla2tools.jar` v1.7.4, SHA-256
   `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`,
   Java 21 (temurin). Pinned in `formal/reports/MANIFEST.json` and in

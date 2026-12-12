@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "safeatomic"
-version = "2.0.3"
+version = "2.0.4"
 description = "Plain-file persistence with explicit guarantees: atomic writes, cooperative locks, checksums, runtime environment inspection."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -65,7 +65,11 @@ ruamel = [
 ]
 dev = [
     "mypy >= 1.13",
-    "ruff >= 0.8",
+    # Pinned, not floated: a floated linter lets stale CI runs rot
+    # against different ruff releases (a dependabot PR sat failed for
+    # months on exactly this — RUF100 that current ruff no longer
+    # emits). Bumps now arrive as explicit, CI-tested PRs.
+    "ruff == 0.15.13",
     "pre-commit >= 3.5",
 ]
 test = [

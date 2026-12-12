@@ -63,7 +63,7 @@ and reported at runtime against your actual filesystem.
 | **Targets** | Linux + ext4/xfs/btrfs/tmpfs, macOS + APFS |
 | **NonTarget** | Windows, NFS, SMB, object stores |
 
-See [Alternatives](docs/alternatives.md) for when to use `safeatomic`
+See [Alternatives](https://github.com/deepcausa/safeatomic/blob/main/docs/alternatives.md) for when to use `safeatomic`
 versus `Path.write_text()`, lock libraries, SQLite, DuckDB,
 LMDB/RocksDB, or JSONL.
 
@@ -245,7 +245,7 @@ contract.
 - **Config (1):** `safeatomic_config` — `ContextVar`-backed defaults for `encoding`, `checksum_algo`, `retries`, `delay`. Guarantee-affecting kwargs (`safety`, `concurrency`, `preserve_metadata`, `write_checksum`) cannot be set via config and must remain explicit at call sites.
 - **Exceptions + warnings (6):** `SafeAtomicError`, `UnsupportedEnvironmentError`, `UnsupportedEnvironmentWarning`, `ChecksumMismatchError`, `CrossDeviceAtomicityError`, `LockError`
 
-See [`docs/index.md`](docs/index.md) for the full reference.
+See [`docs/index.md`](https://github.com/deepcausa/safeatomic/blob/main/docs/index.md) for the full reference.
 
 ## Formal protocol models
 
@@ -264,7 +264,7 @@ assumptions of the model, not theorems about your machine.
 The models, their configurations, the runner script, and the raw TLC
 output from the canonical run live in [`formal/`](formal/) and
 [`formal/reports/`](formal/reports/). A summary is in
-[`docs/formal-models.md`](docs/formal-models.md).
+[`docs/formal-models.md`](https://github.com/deepcausa/safeatomic/blob/main/docs/formal-models.md).
 
 In practice this means a three-layer evidence stack: TLA+ fixes the
 contract; the test suite exercises the implementation against that
@@ -311,7 +311,7 @@ For cross-host coordination, use a database or a distributed lock manager
 
 [Semantic Versioning](https://semver.org/) with one extension: **weakening
 any documented guarantee is a major version bump**, even when no
-signatures change. See [`CHANGELOG.md`](CHANGELOG.md).
+signatures change. See [`CHANGELOG.md`](https://github.com/deepcausa/safeatomic/blob/main/CHANGELOG.md).
 
 Deprecated symbols live for at least one major version cycle before
 removal.
@@ -331,4 +331,4 @@ See [`SECURITY.md`](SECURITY.md) for the vulnerability reporting policy.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/deepcausa/safeatomic/blob/main/LICENSE)
