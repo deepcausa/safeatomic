@@ -18,6 +18,20 @@ Sections used:
 - `Guarantees` — *safeatomic-specific*; documents any change to the
   documented guarantee matrix, even if no other change accompanies it
 
+## [Unreleased]
+
+### Changed
+
+- Pinned the development type-checker: `mypy == 2.4.1` in the `[dev]`
+  extra (was `>= 1.13`), verified clean against the full tree — the
+  same anti-rot rationale as the ruff pin.
+- **Publishing migrated to PyPI Trusted Publishing (OIDC).** The
+  publish workflow no longer uses the `PYPI_API_TOKEN` secret: the
+  upload authenticates via GitHub Actions OIDC against the trusted
+  publisher registered on PyPI (owner `deepcausa`, repo `safeatomic`,
+  workflow `publish.yml`, environment `pypi`). This also enables PEP
+  740 attestations, which the token flow silently ignored.
+
 ## [2.0.4] - 2026-12-12
 
 ### Changed
