@@ -32,6 +32,14 @@ Sections used:
   workflow `publish.yml`, environment `pypi`). This also enables PEP
   740 attestations, which the token flow silently ignored.
 
+### Added
+
+- README § "Coming from `atomicwrites`?": positions `safeatomic` as
+  the maintained successor to the unmaintained-since-2022
+  [`atomicwrites`](https://github.com/untitaker/python-atomicwrites),
+  with a migration table (API mapping, fsync/mode/durability/integrity
+  comparison) and a rebuttal of the "just use os.replace" advice.
+
 ## [2.0.4] - 2026-12-12
 
 ### Changed
